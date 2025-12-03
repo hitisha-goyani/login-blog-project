@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Blog</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+
+    /* SAME BACKGROUND AS ADD BLOG PAGE */
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+      background-size: 200% 200%;
+      animation: gradientMove 6s ease infinite;
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      padding-top: 90px;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* HEADER */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 15px 0;
+    }
+
+    .navbar-brand {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(to right, #ff5e62, #ff9966);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-link {
+      font-size: 17px;
+      color: #4b2e2e!important;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    .nav-link:hover {
+      transform: translateY(-2px);
+      color: #7a4a4a !important;
+    }
+
+    /* TITLE */
+    .page-title {
+      font-size: 42px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 35px;
+      background: linear-gradient(to right, #ff5e62, #ff9966);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 3px 10px rgba(255, 100, 100, 0.3);
+    }
+
+    /* CARD */
+    .blog-card {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(15px);
+      border-radius: 22px;
+      padding: 45px;
+      border: 1px solid rgba(255,255,255,0.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      max-width: 770px;
+      margin: auto;
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* IMAGE */
+    .current-image {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid rgba(255,255,255,0.5);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+    }
+
+    /* FORM */
+    label {
+      font-weight: 600;
+      color: #4b2e2e;
+    }
+
+    .form-control {
+      border-radius: 14px;
+      background: rgba(255,255,255,0.85);
+      border: none;
+      padding: 12px;
+      transition: .3s;
+    }
+
+    .form-control:focus {
+      transform: scale(1.02);
+      box-shadow: 0 0 12px rgba(255, 110, 110, 0.7);
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      background: linear-gradient(to right, #ff512f, #dd2476);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-weight: 600;
+      color: #4b2e2e;
+      transition: 0.3s;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.7);
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-weight: 600;
+      color: #4b2e2e;
+      transition: .3s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.7);
+      color: #000;
+      transform: translateY(-3px);
+    }
+
+    /* SIMPLE FOOTER */
+    .simple-footer {
+      margin-top: 80px;
+      padding: 18px 0;
+      text-align: center;
+      color: #4b2e2e;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .simple-footer p {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .simple-footer .footer-links {
+      margin-top: 8px;
+    }
+
+    .simple-footer .footer-links a {
+      margin: 0 10px;
+      font-size: 14px;
+      color: #4b2e2e;
+      opacity: 0.9;
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    .simple-footer .footer-links a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <!-- HEADER -->
+  <nav class="navbar navbar-expand-lg glass-nav px-4 py-2">
+    <a class="navbar-brand" href="/blog/get">MyBlog</a>
+
+    <button class="navbar-toggler bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav gap-3">
+        <li class="nav-item"><a class="nav-link" href="/blog/get">All Blogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="/blog/add">Add Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE CONTENT -->
+  <div class="container">
+
+    <h2 class="page-title">Edit Blog</h2>
+
+    <div class="blog-card">
+
+      <!-- CURRENT IMAGE -->
+      <% if (Blog.image) { %>
+        <img src="<%= Blog.image %>" alt="Blog Image" class="current-image">
+      <% } %>
+
+      <form action="/blog/edit/<%= Blog._id %>" method="POST" enctype="multipart/form-data">
+
+        <div class="mb-3">
+          <label>Title</label>
+          <input type="text" name="title" class="form-control" value="<%= Blog.title %>" required />
+        </div>
+
+        <div class="mb-3">
+          <label>Author</label>
+          <input type="text" name="author" class="form-control" value="<%= Blog.author %>" required />
+        </div>
+
+        <div class="mb-3">
+          <label>Content</label>
+          <textarea name="content" class="form-control" rows="6" required><%= Blog.content %></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label>Change Image</label>
+          <input type="file" name="image" class="form-control" />
+        </div>
+
+        <div class="d-flex gap-3">
+          <button class="btn btn-primary">Update Blog</button>
+          <a href="/blog/get" class="btn btn-secondary">Back</a>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="simple-footer">
+    <p>© 2025 MyBlog • All Rights Reserved</p>
+    <div class="footer-links">
+      <a href="/blog/get">Blogs</a>
+      <a href="/blog/add">Add Blog</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
