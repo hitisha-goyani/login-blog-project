@@ -3,7 +3,6 @@ import connectDb from "./config/db.js";
 import httpError from "./middleware/errorHanding.js";
 import dotenv from "dotenv";
 import blogRoutes from "./routes/blogRoute.js";
-import authRoutes from "./routes/authRoutes.js";  
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -25,7 +24,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 
-app.use("/", authRoutes);   
+
 
 app.use("/blog", blogRoutes);
 
